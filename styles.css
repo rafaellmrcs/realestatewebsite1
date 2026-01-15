@@ -1,0 +1,1941 @@
+/* styles.css (Light / White Luxury Real Estate Theme) */
+:root {
+  --bg: #fbfbf8; /* warm white background */
+  --panel: #ffffff; /* card surface */
+  --panel-2: #f5f4ef; /* soft section background */
+  --line: rgba(15, 23, 42, 0.1); /* subtle border */
+
+  --text: #0f172a; /* slate-900 */
+  --muted: #475569; /* slate-600 */
+
+  --accent: #b08d2f; /* classy gold */
+  --accent-2: #1d4ed8;
+
+  --radius: 18px;
+  --shadow: 0 18px 50px rgba(15, 23, 42, 0.1);
+    --font-body: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  --font-display: "Playfair Display", serif;
+}
+h1,h2,h3,.heroTitle--serif,.searchCard__title,.section__head h2{
+  font-family: var(--font-display);
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+ font-family: var(--font-body);
+  color: var(--text);
+  background: radial-gradient(
+      900px 500px at 20% 10%,
+      rgba(176, 141, 47, 0.1),
+      transparent 60%
+    ),
+    radial-gradient(
+      900px 500px at 80% 20%,
+      rgba(29, 78, 216, 0.06),
+      transparent 60%
+    ),
+    linear-gradient(180deg, #ffffff, var(--bg) 45%, #ffffff);
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  font-family: inherit;
+}
+
+.container {
+  width: min(1120px, 92%);
+  margin: 0 auto;
+}
+
+.muted {
+  color: var(--muted);
+}
+.link {
+  color: var(--accent);
+  font-weight: 600;
+}
+.link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.section {
+  padding: 86px 0;
+}
+.section--soft {
+  background: var(--panel-2);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.section__head {
+  max-width: 720px;
+  margin-bottom: 26px;
+}
+.section__head h2 {
+  margin: 0 0 8px;
+  font-size: 34px;
+  letter-spacing: -0.03em;
+}
+.section__head p {
+  margin: 0;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 11px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--text);
+  font-weight: 650;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.12s ease, filter 0.12s ease;
+}
+.btn:hover {
+  background: rgba(15, 23, 42, 0.04);
+  transform: translateY(-1px);
+}
+.btn--primary {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: transparent;
+}
+.btn--primary:hover {
+  filter: brightness(0.97);
+}
+.btn--ghost {
+  background: transparent;
+}
+.fineprint {
+  font-size: 12px;
+  margin: 12px 0 0;
+  color: var(--muted);
+}
+
+/* Header */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.72);
+  border-bottom: 1px solid var(--line);
+}
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0;
+  gap: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 220px;
+}
+.brand__logo {
+  height: 64px;
+  width: auto;
+}
+.brand__text strong {
+  display: block;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+}
+.brand__text em {
+  display: block;
+  font-style: normal;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 29px;
+}
+.nav a {
+  color: var(--muted);
+  font-weight: 600;
+}
+.nav a:hover {
+  color: var(--text);
+}
+/* ===== Mobile Menu Button ===== */
+.menuBtn{
+  display: none;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 8px;
+}
+
+.menuBtn span{
+  display: block;
+  width: 26px;
+  height: 2px;
+  background: var(--text);
+  margin: 6px 0;
+  transition: transform .25s ease, opacity .25s ease;
+}
+
+/* ===== Mobile Nav Drawer ===== */
+@media (max-width: 900px){
+  .menuBtn{ display: block; }
+
+   /* IMPORTANT: this removes any “desktop nav row” behavior */
+  .nav{
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: 78px; /* match your header height */
+
+    background: rgba(255,255,255,.98);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+    z-index: 999;
+
+    display: grid;
+    gap: 18px;
+    padding: 22px 18px;
+
+    /* ✅ REAL hiding */
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translateY(-12px);
+    transition: transform .25s ease, opacity .25s ease, visibility 0s linear .25s;
+  }
+
+  .nav.open{
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transform: translateY(0);
+    transition: transform .25s ease, opacity .25s ease;
+  }
+
+  .nav a{
+    font-size: 18px;
+    text-align: center;
+  }
+
+  .nav .btn{
+    justify-self: center;
+    width: min(320px, 90%);
+  }
+}
+/* Hero */
+/* HERO: full-bleed background image filling the whole .hero */
+/* ===== HERO: centered + elegant like your screenshot ===== */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  height: calc(100vh - 78px); /* adjust to your header height */
+  min-height: calc(100vh - 78px);
+  padding: 0;
+}
+
+/* background */
+.heroMedia {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.heroMedia__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 60%;
+  display: block;
+  transform: scale(1.02);
+}
+
+/* simple dark overlay */
+.heroMedia__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(15, 23, 42, 0.55) 0%,
+    rgba(15, 23, 42, 0.25) 45%,
+    rgba(15, 23, 42, 0.15) 100%
+  );
+}
+
+/* foreground */
+.heroInner {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  gap: 18px;
+}
+
+/* kicker */
+.heroKicker {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-size: 14px;
+}
+
+/* big serif title */
+.heroTitle--serif {
+    font-family: var(--font-display); /* replace the Georgia stack */
+  margin: 0;
+  color: #fff;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1;
+
+  /* Use a classy serif stack (no external font needed) */
+  font-family: "Georgia", "Times New Roman", Times, serif;
+
+  font-size: clamp(46px, 6vw, 86px);
+  text-shadow: 0 14px 40px rgba(0, 0, 0, 0.35);
+}
+
+/* CTA button like the sample */
+.heroCta {
+  justify-self: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  height: 56px;
+  padding: 0 34px;
+  border-radius: 999px;
+
+  background: rgba(255, 255, 255, 0.96);
+  color: #0f172a;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+.heroCta:hover {
+  transform: translateY(-1px);
+  filter: brightness(0.98);
+}
+
+@media (max-width: 620px) {
+  .heroKicker {
+    font-size: 12px;
+    letter-spacing: 0.18em;
+  }
+  .heroCta {
+    height: 52px;
+    padding: 0 28px;
+  }
+}
+
+/* ===== CENTERED STACKED ABOUT ===== */
+
+/* About (Pro layout) */
+.aboutPro {
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  gap: 44px;
+  align-items: center;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Portrait */
+.aboutPro__media img {
+  width: 100%;
+  height: 520px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  box-shadow: 0 18px 50px rgba(15, 23, 42, 0.1);
+}
+
+/* Content */
+.aboutPro__content {
+  display: grid;
+  gap: 12px;
+}
+
+.aboutPro__name {
+  margin: 0;
+  font-size: 34px;
+  letter-spacing: -0.02em;
+}
+
+.aboutPro__tag {
+  margin: 0;
+  color: var(--accent);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+
+.aboutPro__blurb {
+  max-width: 60ch;
+}
+
+/* Trust chips */
+.aboutPro__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(176, 141, 47, 0.12);
+  border: 1px solid rgba(176, 141, 47, 0.25);
+  font-size: 13px;
+  color: var(--text);
+}
+
+/* Buttons */
+.aboutPro__actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+/* Testimonials (3-up on desktop) */
+.aboutPro__comments {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+/* Testimonial card */
+.tCard {
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 14px 14px 12px;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+}
+
+.tCard__text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.tCard__meta {
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+/* Responsive */
+@media (max-width: 980px) {
+  .aboutPro {
+    grid-template-columns: 1fr;
+    text-align: center;
+    justify-items: center;
+  }
+
+  .aboutPro__media img {
+    height: 320px;
+    max-width: 420px;
+  }
+
+  .aboutPro__actions {
+    justify-content: center;
+  }
+
+  .aboutPro__chips {
+    justify-content: center;
+  }
+
+  .aboutPro__comments {
+    grid-template-columns: 1fr;
+    max-width: 520px;
+    width: 100%;
+  }
+}
+
+/* Cards / grids */
+/* ===== SOLD SPLIT (image + content, full container) ===== */
+/* ===== SOLD: TRUE FULL-WIDTH (no side gutters) ===== */
+
+/* Make ONLY this section’s container full width */
+.container--fullbleed {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+
+/* Remove the big vertical padding ONLY for Sold */
+#sold.section,
+#sold.section--soft {
+  padding: 0;
+}
+
+/* The split fills the full viewport width */
+#sold .soldSplit {
+  width: 100%;
+  height: clamp(360px, 52vh, 560px);
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  align-items: stretch;
+
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: hidden;
+
+  background: var(--panel);
+}
+
+/* reverse ONLY the columns */
+#sold .soldSplit--reverse .soldSplit__media {
+  order: 2;
+}
+
+#sold .soldSplit--reverse .soldSplit__content {
+  order: 1;
+}
+
+/* Ensure both sides stretch */
+#sold .soldSplit__media {
+  overflow: hidden; /* important */
+}
+#sold .soldSplit__content {
+  min-width: 0; }
+
+/* Image fills left side */
+#sold .soldSplit__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 15% center;
+  transform-origin: cover;
+  display: block;
+}
+
+/* Content side spacing */
+#sold .soldSplit__content {
+  padding: clamp(24px, 4vw, 72px);
+  display: grid;
+  align-content: center;
+  gap: 12px;
+
+  /* keeps text from going too wide like your screenshot */
+  max-width: 720px;
+}
+
+/* Typography */
+#sold .soldSplit__content h3 {
+  margin: 0;
+  font-size: clamp(28px, 3.2vw, 44px);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+#sold .soldSplit__content p {
+  margin: 0;
+  max-width: 56ch;
+}
+
+#sold .soldDisclosure {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Mobile */
+@media (max-width: 900px) {
+  #sold .soldSplit {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+
+  #sold .soldSplit__media {
+    height: 240px;
+  }
+
+  #sold .soldSplit__content {
+    max-width: none;
+    padding: 28px;
+
+    /* 👇 THIS is what you were missing */
+    text-align: center;
+    justify-items: center;
+  }
+
+  #sold .soldSplit__content p {
+    margin: 0 auto;      /* centers paragraph block */
+    max-width: 42ch;     /* optional: better readability */
+  }
+}
+/* =========================
+   SEARCH HERO (Background image + floating card)
+   ========================= */
+
+.searchHero{
+  position: relative;
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  padding: 72px 0;
+  overflow: hidden;
+}
+
+/* Background image layer */
+.searchHero__bg{
+  position: absolute;
+  inset: 0;
+
+  /* ✅ PUT YOUR IMAGE PATH HERE */
+  background:
+    linear-gradient(rgba(0,0,0,.40), rgba(0,0,0,.40)),
+    url("assets/Hero.jpg") center / cover no-repeat;
+
+  z-index: 0;
+  transform: scale(1.02); /* prevents thin edges on some browsers */
+}
+
+/* Content sits above the background */
+.searchHero .container{
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+/* White card */
+.searchCard{
+  background: #fff;
+  border-radius: 20px;
+  padding: 42px 40px;
+  max-width: 1120px;
+  margin: 0 auto;
+
+  box-shadow: 0 30px 90px rgba(0,0,0,.35);
+}
+
+/* Titles */
+.searchCard__title{
+  text-align: center;
+  font-family: "Playfair Display";
+  font-size: 40px;
+    color: rgba(255, 255, 255); 
+  margin: 0 0 25px;
+  letter-spacing: .02em;
+}
+
+.searchCard__subtitle{
+  text-align: left;
+   color: rgba(176,141,47,.75); /* soft gold like screenshot */
+  text-transform: uppercase;
+    font-family: "Playfair Display", serif;
+
+  letter-spacing: .16em;
+  font-size: 28px;
+  margin: 0 0 28px;
+}
+
+/* =========================
+   FORM GRID
+   8-col grid so we can match the screenshot layout
+   ========================= */
+
+.searchForm__grid{
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 18px 22px;
+  align-items: end;
+}
+
+/* Labels */
+.searchForm__grid label > span{
+  display: block;
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: rgba(15,23,42,.70);
+}
+
+/* Inputs/selects */
+.searchForm__grid input,
+.searchForm__grid select{
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(15,23,42,.14);
+  background: #fff;
+  outline: none;
+}
+
+/* Focus state */
+.searchForm__grid input:focus,
+.searchForm__grid select:focus{
+  border-color: rgba(176,141,47,.65); /* gold-ish */
+  box-shadow: 0 0 0 3px rgba(176,141,47,.18);
+}
+
+/* Top row: Location | Type | Sort By */
+.searchForm__grid label:nth-of-type(1){ grid-column: span 3; }
+.searchForm__grid label:nth-of-type(2){ grid-column: span 2; }
+.searchForm__grid label:nth-of-type(3){ grid-column: span 3; }
+
+/* Second row: Bedrooms | Baths | Min | Max */
+.searchForm__grid label:nth-of-type(4){ grid-column: span 2; }
+.searchForm__grid label:nth-of-type(5){ grid-column: span 2; }
+.searchForm__grid label:nth-of-type(6){ grid-column: span 2; }
+.searchForm__grid label:nth-of-type(7){ grid-column: span 2; }
+
+/* Button: sits at the far right, same row */
+.searchForm__btn{
+  grid-column: 7 / 9; /* last 2 columns */
+  width: 100%;
+  height: 48px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+
+  background: rgba(176,141,47);
+  color: rgba(255, 255, 255);
+  font-weight: 700;
+  letter-spacing: .10em;
+  text-transform: uppercase;
+  transition: transform .15s ease, background .15s ease;
+}
+
+.searchForm__btn:hover{
+  background: #e2e2e2;
+  transform: translateY(-1px);
+}
+
+.searchForm__btn:active{
+  transform: translateY(0);
+}
+
+/* Fineprint */
+.fineprint{
+  margin: 18px 0 0;
+  text-align: center;
+  font-size: 12px;
+  color: rgba(15,23,42,.55);
+}
+
+/* =========================
+   RESPONSIVE
+   ========================= */
+
+@media (max-width: 980px){
+  .searchHero{
+    min-height: auto;
+    padding: 56px 0;
+  }
+
+  .searchCard{
+    padding: 30px 20px;
+  }
+
+  .searchCard__title{
+    font-size: 30px;
+  }
+
+  /* Stack fields on mobile */
+  .searchForm__grid{
+    grid-template-columns: 1fr;
+  }
+
+  .searchForm__grid label{
+    grid-column: auto !important;
+  }
+
+  .searchForm__btn{
+    grid-column: auto;
+  }
+}
+
+
+/* Trust badges strip */
+.trustBadges{
+  background: #ffffff;
+  padding: 70px 0;
+}
+
+.trustBadges__inner{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 60px;
+
+  /* keeps them nicely centered on huge screens */
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Logos */
+.trustBadges__inner img{
+  height: 108px;          /* consistent row height */
+  width: auto;
+  max-width: 220px;      /* prevents huge logos */
+  object-fit: contain;
+  filter: saturate(1);
+  opacity: .98;
+}
+
+/* Responsive: wrap nicely */
+@media (max-width: 900px){
+  .trustBadges__inner{
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 28px 40px;
+  }
+
+  .trustBadges__inner img{
+    height: 64px;
+    max-width: 200px;
+  }
+}
+
+@media (max-width: 520px){
+  .trustBadges{
+    padding: 46px 0;
+  }
+
+  .trustBadges__inner img{
+    height: 56px;
+    max-width: 180px;
+  }
+}
+
+
+.gallery{
+  background:#000;
+  padding:48px 16px;
+  color:#fff;
+  text-align:center;
+}
+
+.gallery h2{
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  margin-bottom:18px;
+}
+
+.viewer{
+  max-width:1100px;
+  margin:auto;
+  position:relative;
+}
+
+.viewer input{ display:none; }
+
+.slides{
+  position:relative;
+  height:520px;
+  overflow:hidden;
+}
+
+.slides img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  opacity:0;
+  transition:opacity .4s ease;
+}
+
+/* show active image */
+#g1:checked ~ .slides img:nth-child(1),
+#g2:checked ~ .slides img:nth-child(2),
+#g3:checked ~ .slides img:nth-child(3),
+#g4:checked ~ .slides img:nth-child(4),
+#g5:checked ~ .slides img:nth-child(5),
+#g6:checked ~ .slides img:nth-child(6){
+  opacity:1;
+}
+
+.thumbs{
+  display:flex;
+  justify-content:center;
+  gap:8px;
+  margin-top:12px;
+}
+
+.thumbs label{
+  width:80px;
+  height:56px;
+  cursor:pointer;
+  border:2px solid transparent;
+
+  /* ✅ wobble/zoom support */
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  transition: transform .25s ease;
+}
+
+.thumbs img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  opacity:.8;
+
+  /* ✅ smooth zoom + polish */
+  transition:
+    transform .35s cubic-bezier(.22,.61,.36,1),
+    filter .35s ease,
+    opacity .2s ease;
+  will-change: transform;
+}
+
+.thumbs label:hover img{
+  opacity: 1;
+
+  /* ✅ subtle zoom + tiny rotation */
+  transform: scale(1.08) rotate(0.8deg);
+  filter: brightness(1.05);
+
+  /* ✅ quick wobble */
+  animation: thumbWobble .45s ease;
+}
+
+/* optional tiny lift (feels premium) */
+.thumbs label:hover{
+  transform: translateY(-2px);
+}
+
+/* active thumb border */
+#g1:checked ~ .thumbs label:nth-child(1),
+#g2:checked ~ .thumbs label:nth-child(2),
+#g3:checked ~ .thumbs label:nth-child(3),
+#g4:checked ~ .thumbs label:nth-child(4),
+#g5:checked ~ .thumbs label:nth-child(5),
+#g6:checked ~ .thumbs label:nth-child(6){
+  border-color:#fff;
+}
+
+/* ✅ active thumb image gets a subtle "selected" emphasis (no wobble) */
+#g1:checked ~ .thumbs label:nth-child(1) img,
+#g2:checked ~ .thumbs label:nth-child(2) img,
+#g3:checked ~ .thumbs label:nth-child(3) img,
+#g4:checked ~ .thumbs label:nth-child(4) img,
+#g5:checked ~ .thumbs label:nth-child(5) img,
+#g6:checked ~ .thumbs label:nth-child(6) img{
+  transform: scale(1.04);
+  filter: brightness(1.08);
+  opacity: 1;
+}
+
+/* ✅ wobble animation */
+@keyframes thumbWobble{
+  0%   { transform: scale(1.06) rotate(0deg); }
+  35%  { transform: scale(1.08) rotate(-1deg); }
+  65%  { transform: scale(1.08) rotate(1deg); }
+  100% { transform: scale(1.08) rotate(0deg); }
+}
+
+/* ✅ touch devices: disable wobble hover weirdness */
+@media (hover: none){
+  .thumbs label:hover img{
+    animation: none;
+    transform: scale(1.04);
+  }
+}
+
+.viewer{
+  position: relative;
+}
+
+/* arrows */
+.galleryArrow{
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+
+  border: 0;
+  background: rgba(0,0,0,.55);
+  color: #fff;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+
+  display: grid;
+  place-items: center;
+  transition: background .2s ease, transform .2s ease;
+}
+
+.galleryArrow:hover{
+  background: rgba(0,0,0,.75);
+  transform: translateY(-50%) scale(1.05);
+}
+
+.galleryArrow--prev{ left: 12px; }
+.galleryArrow--next{ right: 12px; }
+
+/* Mobile: make arrows a bit smaller */
+@media (max-width: 520px){
+  .galleryArrow{
+    width: 36px;
+    height: 36px;
+    font-size: 22px;
+  }
+}
+
+/* ===== SERVICES (match “image 2” look) ===== */
+
+/* Section spacing + clean white */
+#services.section{
+  padding: 90px 0;
+  background:#fff;
+}
+
+/* Center the heading like the reference */
+#services .section__head{
+  text-align:center;
+  max-width: 900px;
+  margin: 0 auto 44px;
+}
+
+#services .section__head h2{
+  margin: 0 0 10px;
+  font-family: var(--font-display, "Playfair Display", Georgia, serif);
+  font-weight: 500;
+  letter-spacing: .10em;
+  text-transform: uppercase;
+  color: rgba(176,141,47,.75); /* soft gold like screenshot */
+  font-size: 36px;
+}
+
+#services .section__head p{
+  margin: 0;
+  font-size: 16px;
+}
+
+/* 3-up grid, roomy */
+#services .serviceCards{
+  display:grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 56px;
+  align-items: start;
+}
+
+/* Card centered content */
+#services .card{
+  padding: 0;              /* reference has no box card */
+  border-radius: 0;
+  text-align:center;
+}
+
+/* BIG images */
+#services .card__icon{
+  width: 320px;        /* was 100% with max-width */
+  height: 320px;       /* make them consistent */
+  object-fit: cover;
+  display: block;
+  margin: 0 auto 22px;
+  border-radius: 0;
+}
+
+#services .card:nth-child(3) .card__icon{
+  border-radius: 999px;
+}
+
+/* Make ONLY the 3rd image circular */
+#services .card:nth-child(3) .card__icon{
+  width: 320px;
+  height: 320px;
+  border-radius: 999px;
+}
+
+/* Titles */
+#services .card h3{
+  margin: 0 0 14px;
+  font-family: var(--font-body, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif);
+  font-weight: 600;
+  color: var(--text, #0f172a);
+  font-size: 18px;
+  letter-spacing: .06em;
+  text-transform: none;
+}
+
+/* Body copy centered, narrower like screenshot */
+#services .card .muted{
+  max-width: 44ch;
+  margin: 0 auto;
+  line-height: 1.9;
+  color: rgba(71,85,105,.9);
+  font-size: 15px;
+}
+
+/* Remove the bold subline spacing (optional) */
+#services .card p + p{
+  margin-top: 16px;
+}
+
+/* Responsive */
+@media (max-width: 980px){
+  #services .serviceCards{
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+  #services .card__icon{
+    max-width: 520px;
+    height: 320px;
+  }
+  #services .card:nth-child(3) .card__icon{
+    width: 280px;
+    height: 280px;
+  }
+  #services .section__head h2{
+    font-size: 30px;
+  }
+}
+
+/* ===== SOCIAL STRIP ===== */
+.socialStrip{
+  background: radial-gradient(
+    1200px 200px at 50% 0%,
+    rgba(255,255,255,.06),
+    transparent 60%
+  ),
+  #0b0b0b;
+  padding: 80px 0;
+}
+
+.socialStrip__inner{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap: 42px;
+}
+
+.socialIcon{
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display:grid;
+  place-items:center;
+  color:#fff;
+  font-size: 22px;
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.18);
+  transition: transform .18s ease, background .18s ease;
+}
+
+.socialIcon:hover{
+  background: rgba(255,255,255,.18);
+  transform: translateY(-2px);
+}
+
+.contactHero{
+  position: relative;
+  min-height: 720px;
+}
+
+.contactHero__map{
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.contactHero__map iframe{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+/* Let map receive mouse/touch events except inside the card */
+.contactHero__content{
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: flex-end;
+  pointer-events: none;     /* key */
+}
+
+.contactHero__panel{
+  pointer-events: auto;
+  width: min(520px, 92vw);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+  padding: clamp(22px, 3vw, 42px);
+  margin-top: 40px; /* adjust as needed */
+  margin-right: -140px; /* adjust as needed */
+}
+/* Centered, luxury-card layout */
+.cta__left{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+
+  gap: 14px;                 /* consistent vertical rhythm */
+}
+
+/* Title + address spacing */
+.cta__left h2{
+  margin: 0;
+}
+
+.cta__left .muted{
+  margin: 0;
+  max-width: 40ch;           /* keeps address readable */
+  line-height: 1.6;
+}
+
+/* Rows container */
+.contactRows{
+  width: 100%;
+  max-width: 420px;
+  margin: 18px 0 8px;
+  display: grid;
+  gap: 12px;
+}
+
+/* Each row becomes a soft “pill” */
+.contactRow{
+  width: 100%;
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 12px;
+  align-items: start;
+
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(15,23,42,.10);
+  background: rgba(255,255,255,.65);
+  backdrop-filter: blur(6px);
+}
+
+/* Label */
+.contactRow .label{
+  font-size: 11px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: rgba(15,23,42,.60);
+  font-weight: 700;
+}
+
+/* Value text */
+.contactRow .muted,
+.contactRow .link{
+  justify-self: start;       /* prevents awkward centering */
+  text-align: left;
+  line-height: 1.55;
+}
+
+/* Phone link emphasis */
+.contactRow .link{
+  font-weight: 700;
+  text-decoration: none;
+}
+.contactRow .link:hover{
+  text-decoration: underline;
+}
+
+/* Buttons area (WhatsApp + optional Send) */
+.cta__left .btn{
+  width: 100%;
+  max-width: 420px;
+}
+
+/* Make WhatsApp feel “primary-secondary” */
+.whatsapp{
+  margin-top: 6px;
+}
+
+/* Mobile: center the card */
+@media (max-width: 900px){
+  .contactHero{ min-height: 720px; }
+  .contactHero__content{ justify-content: center; }
+}
+.contactFormSection{
+  padding: 70px 0;
+  background: #fff; /* or var(--bg) */
+}
+
+
+.form--clean{
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.form--clean h3{
+  margin: 0 0 18px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.form--clean label{
+  display: block;
+  margin: 0 0 26px;
+}
+
+.form--clean span{
+  display: block;
+  font-size: 12px;
+  color: rgba(15,23,42,.65);
+  font-weight: 600;
+  margin: 0 0 10px;
+}
+
+.form--clean input,
+.form--clean textarea{
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid rgba(15,23,42,.18);
+  border-radius: 0;
+  padding: 10px 0;
+  background: transparent;
+  outline: none;
+  font-size: 14px;
+}
+
+.form--clean input:focus,
+.form--clean textarea:focus{
+  border-bottom-color: rgba(15,23,42,.55);
+}
+
+.btnSend{
+  display: block;
+  margin: 26px auto 0;
+  padding: 12px 46px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(15,23,42,.12);
+  font-weight: 700;
+  letter-spacing: .08em;
+  cursor: pointer;
+}
+
+.btnSend:hover{
+  background: rgba(15,23,42,.16);
+}
+
+.formNote{
+  margin: 16px 0 0;
+  font-size: 11px;
+  color: rgba(15,23,42,.55);
+  text-align: center;
+}
+
+.siteFooter{
+  background: #000;
+  padding: 80px 20px 70px;
+  color: #b6c2c6;
+  text-align: center;
+}
+
+.siteFooter__inner{
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.siteFooter__social{
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-bottom: 26px;
+}
+
+.siteFooter__social a{
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  opacity: .9;
+  transition: opacity .2s ease, transform .2s ease;
+}
+
+.siteFooter__social a:hover{
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+.siteFooter__social svg{
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+/* thin divider */
+.siteFooter__divider{
+  display: block;
+  width: 46px;
+  height: 1px;
+  background: rgba(255,255,255,.35);
+  margin: 0 auto 18px;
+}
+
+/* copyright text */
+.siteFooter__copy{
+  font-size: 11px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  margin: 0;
+  color: rgba(255,255,255,.6);
+}
+/* =========================
+   GLOBAL RESPONSIVE POLISH
+   ========================= */
+
+/* Prevent sideways scrolling from negative margins / wide grids */
+html, body { overflow-x: hidden; }
+
+/* Better section spacing on small screens */
+@media (max-width: 640px){
+  .section{ padding: 64px 0; }
+}
+
+/* =========================
+   HEADER: make it mobile-friendly
+   ========================= */
+
+
+
+/* On smaller screens, stack nav and shrink gaps */
+@media (max-width: 900px){
+  .brand{ min-width: 0; }
+  .brand__logo{ height: 54px; }
+  .nav a{ font-size: 14px; }
+}
+
+
+/* =========================
+   HERO: prevent tiny screens from cropping too hard
+   ========================= */
+@media (max-width: 520px){
+  .hero{
+    height: calc(100vh - 70px);
+    min-height: calc(100vh - 70px);
+  }
+  .heroKicker{
+    max-width: 28ch;
+    margin: 0 auto;
+    line-height: 1.4;
+  }
+}
+
+/* =========================
+   ABOUT: tighten spacing
+   ========================= */
+@media (max-width: 520px){
+  .aboutPro{ gap: 28px; }
+  .aboutPro__name{ font-size: 28px; }
+}
+
+/* =========================
+   SOLD: fix overflow + make content behave
+   ========================= */
+
+/* IMPORTANT: remove this line you currently have:
+   #sold .soldSplit__content { min-width: 100%; }
+   It can cause layout issues.
+*/
+#sold .soldSplit__content{
+  min-width: 0; /* correct */
+}
+
+@media (max-width: 900px){
+  #sold .soldSplit__content{
+    padding: 22px;
+  }
+}
+
+/* =========================
+   TRUST BADGES: wrap cleanly
+   ========================= */
+@media (max-width: 900px){
+  .trustBadges__inner{
+    justify-content: center;
+  }
+}
+
+/* =========================
+   SEARCH FORM: better “tablet” breakpoint
+   ========================= */
+@media (max-width: 1100px){
+  .searchForm__grid{
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  /* Re-flow fields */
+  .searchForm__grid label:nth-of-type(1){ grid-column: span 6; } /* Location full */
+  .searchForm__grid label:nth-of-type(2){ grid-column: span 3; } /* Type */
+  .searchForm__grid label:nth-of-type(3){ grid-column: span 3; } /* Sort */
+
+  .searchForm__grid label:nth-of-type(4){ grid-column: span 3; } /* Beds */
+  .searchForm__grid label:nth-of-type(5){ grid-column: span 3; } /* Baths */
+  .searchForm__grid label:nth-of-type(6){ grid-column: span 3; } /* Min */
+  .searchForm__grid label:nth-of-type(7){ grid-column: span 3; } /* Max */
+
+  .searchForm__btn{ grid-column: 1 / -1; } /* Button full width */
+}
+
+/* You already have mobile stacking at 980px; keep it */
+
+/* =========================
+   GALLERY: make height responsive
+   ========================= */
+@media (max-width: 900px){
+  .slides{ height: 420px; }
+}
+@media (max-width: 620px){
+  .slides{ height: 300px; }
+  .thumbs label{
+    width: 64px;
+    height: 44px;
+  }
+}
+
+/* =========================
+   SERVICES: allow images to shrink
+   ========================= */
+@media (max-width: 420px){
+  #services .card__icon{
+    width: 260px;
+    height: 260px;
+  }
+  #services .card:nth-child(3) .card__icon{
+    width: 260px;
+    height: 260px;
+  }
+}
+
+/* =========================
+   CONTACT MAP CARD: fix negative margin on small screens
+   ========================= */
+@media (max-width: 1200px){
+  .contactHero__panel{
+    margin-right: 0; /* stop pushing off-screen */
+  }
+}
+
+@media (max-width: 900px){
+  .contactHero__panel{
+    margin-top: 24px;
+  }
+}
+
+/* On small phones, give breathing room */
+@media (max-width: 520px){
+  .contactHero{ min-height: 640px; }
+  .contactHero__panel{
+    width: min(520px, 94vw);
+    padding: 20px;
+  }
+  .contactRow{
+    grid-template-columns: 80px 1fr;
+  }
+}
+
+/* ✅ SOLD: Mobile stacking fix (prevents image overlap) */
+@media (max-width: 900px){
+  #sold .soldSplit{
+    grid-template-columns: 1fr;
+    height: auto;          /* let it grow naturally */
+  }
+
+  /* give the image area a real height */
+  #sold .soldSplit__media{
+    height: 240px;         /* tweak: 220–320 */
+    overflow: hidden;
+  }
+
+  /* make the image behave like a hero image */
+  #sold .soldSplit__media img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+  }
+
+  /* make content breathe */
+  #sold .soldSplit__content{
+    max-width: none;
+    padding: 22px 18px;
+    min-width: 0;          /* important: no overflow tricks */
+  }
+
+  /* reverse shouldn't matter on mobile */
+  #sold .soldSplit--reverse .soldSplit__media,
+  #sold .soldSplit--reverse .soldSplit__content{
+    order: initial;
+  }
+}
+
+@media (max-width: 520px){
+  #sold .soldSplit__media{ height: 200px; }
+  #sold .soldSplit__content h3{ font-size: 24px; }
+}
+/* Keep header layout stable when nav is a drawer */
+@media (max-width: 900px){
+  .header__inner{
+    flex-wrap: nowrap;      /* important */
+  }
+
+  .brand{
+    min-width: 0;
+  }
+
+  .brand__logo{
+    height: 54px;
+  }
+}
+@media (max-width: 620px){
+  .searchCard__title{
+    font-size: 26px;
+    margin-bottom: 18px;
+    line-height: 1.15;
+  }
+
+  .searchCard{
+    padding: 24px 16px;
+    border-radius: 16px;
+  }
+
+  .searchCard__subtitle{
+    font-size: 20px;
+    margin-bottom: 18px;
+  }
+}
+/* =========================
+   REVEAL ANIMATIONS
+   ========================= */
+
+.reveal{
+  opacity: 0;
+  transform: translateY(18px);
+  transition: transform .7s cubic-bezier(.2,.8,.2,1), opacity .7s ease;
+  will-change: transform, opacity;
+}
+
+.reveal--left{ transform: translateX(-26px); }
+.reveal--right{ transform: translateX(26px); }
+.reveal--up{ transform: translateY(18px); }
+
+.reveal.is-in{
+  opacity: 1;
+  transform: translate(0,0);
+}
+
+/* simple stagger support (set via inline style --d) */
+.reveal{ transition-delay: var(--d, 0ms); }
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce){
+  .reveal{
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+.heroInner > *{
+  opacity: 0;
+  transform: translateY(14px);
+  transition: transform .9s cubic-bezier(.2,.8,.2,1), opacity .9s ease;
+}
+
+body.is-loaded .heroInner > *{
+  opacity: 1;
+  transform: none;
+}
+
+body.is-loaded .heroInner > *:nth-child(1){ transition-delay: 120ms; }
+body.is-loaded .heroInner > *:nth-child(2){ transition-delay: 220ms; }
+body.is-loaded .heroInner > *:nth-child(3){ transition-delay: 340ms; }
+
+@media (prefers-reduced-motion: reduce){
+  .heroInner > *{ opacity: 1; transform: none; transition: none; }
+}
+
+/* =========================
+   CONTACT: Mobile stacking
+   ========================= */
+@media (max-width: 900px){
+
+  /* stop the “overlay card on top of map” behavior */
+  .contactHero{
+    min-height: auto;
+  }
+
+  /* make the map a normal block with a real height */
+  .contactHero__map{
+    position: relative;   /* was absolute */
+    inset: auto;
+    height: 320px;        /* adjust: 240–380 */
+  }
+
+  .contactHero__map iframe{
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* content becomes normal flow under the map */
+  .contactHero__content{
+    pointer-events: auto;         /* no need to disable on mobile */
+    justify-content: center;
+    padding: 18px 0 0;            /* spacing under map */
+  }
+
+  /* panel becomes full width */
+  .contactHero__panel{
+    width: 100%;
+    max-width: 720px;             /* keeps it classy on tablets */
+    margin: 0 auto;               /* center it */
+    border-radius: 18px;
+    padding: 22px 18px;
+  }
+}
+
+@media (max-width: 520px){
+  .contactHero__map{ height: 260px; }
+  .contactHero__panel{ padding: 18px 16px; }
+}
+/* =========================
+   SEARCH: Premium responsive upgrade
+   ========================= */
+
+/* Make the hero breathe better on all screens */
+.searchHero{
+  padding: clamp(44px, 6vw, 82px) 0;
+  min-height: auto; /* stops weird tall empty space on some screens */
+}
+
+/* Title stays centered, scales nicely, doesn't wrap ugly */
+.searchCard__title{
+  font-size: clamp(22px, 4vw, 44px);
+  line-height: 1.12;
+  margin: 0 0 clamp(14px, 2.6vw, 26px);
+  letter-spacing: .04em;
+}
+
+/* Card: more fluid padding + softer on phones */
+.searchCard{
+  width: 100%;
+  max-width: 1120px;
+  padding: clamp(18px, 3vw, 42px);
+  border-radius: clamp(14px, 2vw, 20px);
+   backdrop-filter: blur(8px);
+}
+
+/* Subtitle scales and doesn't feel huge on mobile */
+.searchCard__subtitle{
+  font-size: clamp(18px, 2.6vw, 28px);
+  margin: 0 0 clamp(12px, 2vw, 22px);
+}
+
+/* Inputs: slightly taller + more premium spacing */
+.searchForm__grid input,
+.searchForm__grid select{
+  height: 46px;
+  border-radius: 10px;
+}
+
+/* Button: consistent height and full width at smaller breakpoints */
+.searchForm__btn{
+  height: 50px;
+  border-radius: 999px;
+}
+
+/* ---------- TABLET (<= 1100px): 2 rows + button full width ---------- */
+@media (max-width: 1100px){
+  .searchForm__grid{
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 14px 14px;
+  }
+
+  /* Location full row */
+  .searchForm__grid label:nth-of-type(1){ grid-column: 1 / -1; }
+
+  /* Type + Sort */
+  .searchForm__grid label:nth-of-type(2){ grid-column: span 3; }
+  .searchForm__grid label:nth-of-type(3){ grid-column: span 3; }
+
+  /* Beds + Baths + Min + Max */
+  .searchForm__grid label:nth-of-type(4){ grid-column: span 3; }
+  .searchForm__grid label:nth-of-type(5){ grid-column: span 3; }
+  .searchForm__grid label:nth-of-type(6){ grid-column: span 3; }
+  .searchForm__grid label:nth-of-type(7){ grid-column: span 3; }
+
+  /* Button full width */
+  .searchForm__btn{ grid-column: 1 / -1; }
+}
+
+/* ---------- MOBILE (<= 720px): 2-column layout (feels better than 1-col) ---------- */
+@media (max-width: 720px){
+  .searchForm__grid{
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 12px;
+    align-items: stretch;
+  }
+
+  /* Location full width */
+  .searchForm__grid label:nth-of-type(1){ grid-column: 1 / -1; }
+
+  /* Type + Sort: each takes 1 column */
+  .searchForm__grid label:nth-of-type(2){ grid-column: span 1; }
+  .searchForm__grid label:nth-of-type(3){ grid-column: span 1; }
+
+  /* Beds + Baths: each 1 column */
+  .searchForm__grid label:nth-of-type(4){ grid-column: span 1; }
+  .searchForm__grid label:nth-of-type(5){ grid-column: span 1; }
+
+  /* Min + Max: each 1 column */
+  .searchForm__grid label:nth-of-type(6){ grid-column: span 1; }
+  .searchForm__grid label:nth-of-type(7){ grid-column: span 1; }
+
+  /* Button full width */
+  .searchForm__btn{ grid-column: 1 / -1; }
+
+  /* Labels slightly smaller so it doesn't feel cramped */
+  .searchForm__grid label > span{
+    font-size: 12px;
+    margin-bottom: 6px;
+  }
+}
+
+/* ---------- SMALL PHONES (<= 420px): stack to 1 column ---------- */
+@media (max-width: 420px){
+  .searchForm__grid{
+    grid-template-columns: 1fr;
+  }
+  .searchForm__grid label{
+    grid-column: auto !important;
+  }
+  .searchForm__btn{
+    grid-column: auto;
+  }
+}
+.searchForm__grid input,
+.searchForm__grid select{
+  box-shadow: 0 10px 22px rgba(15,23,42,.06);
+}/* =========================
+   ABOUT: force true centered layout on responsive
+   ========================= */
+
+/* prevent any weird overflow from grid children */
+.aboutPro > * { min-width: 0; }
+
+@media (max-width: 980px){
+
+  /* make the whole about container truly centered */
+  .aboutPro{
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+
+  /* center the portrait wrapper (not just the img) */
+  .aboutPro__media{
+    width: 100%;
+    display: grid;
+    place-items: center;
+  }
+
+  .aboutPro__media img{
+    width: min(420px, 100%);
+    margin: 0 auto;
+  }
+
+  /* 🔥 key: center the content block itself */
+  .aboutPro__content{
+    width: 100%;
+    max-width: 720px;   /* adjust: 600–760 */
+    margin: 0 auto;
+    justify-items: center;
+  }
+
+  /* center the blurb block */
+  .aboutPro__blurb{
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 52ch;
+  }
+
+  /* center chips + actions */
+  .aboutPro__chips{
+    justify-content: center;
+  }
+
+  .aboutPro__actions{
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  /* comments: full width but centered */
+  .aboutPro__comments{
+    width: 100%;
+    max-width: 520px;
+    margin-left: auto;
+    margin-right: auto;
+    justify-items: center;
+  }
+
+  .tCard{
+    width: 100%;
+  }
+}
